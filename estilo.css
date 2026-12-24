@@ -1,0 +1,286 @@
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(barlow-400.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(barlow-500.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow SC";font-weight:500;font-display:swap;src:url(barlow-sc-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow SC";font-weight:600;font-display:swap;src:url(barlow-sc-600.woff2) format("woff2")}
+
+:root{
+  color-scheme:light;
+  --ciruela:#3b2338; --hueso:#fbf3f1; --papel:#fffaf8; --rosa:#e6d0d8; --acento:#c2412d;
+  --c1:#f6b283; --c2:#f2bb9b; --c3:#efc3b0; --c4:#edcbc3; --c5:#ead9e1;
+  --linea:rgb(59 35 56/.16);
+  --m:20px;      /* margen a los costados */
+  --tab:44px;    /* alto de la solapa de cada carpeta */
+  --esc:20px;    /* cuánto asoma cada carpeta de atrás */
+  --barra:64px;  /* alto del encabezado */
+}
+@media(min-width:900px){:root{--m:48px;--tab:52px;--esc:22px;--barra:80px}}
+
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ciruela);color:var(--ciruela);font:400 17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.grande{font-family:"Barlow SC",Barlow,sans-serif;font-weight:600;line-height:1.06;letter-spacing:-.012em;text-wrap:balance}
+ul,ol{list-style:none;padding:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.14em}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1240px,100% - 2*var(--m));margin-inline:auto;position:relative}
+.saltar{position:absolute;left:-999px;top:8px;z-index:9;background:var(--papel);padding:12px 18px;border-radius:8px}
+.saltar:focus{left:12px}
+.ancla{display:block;scroll-margin-top:calc(var(--barra) + var(--tab) + 6px)}
+.exp .ancla,.faq .ancla{scroll-margin-top:calc(var(--barra) + 20px)}
+.contacto .ancla{scroll-margin-top:calc(var(--barra) + var(--tab) + 54px)}
+
+/* botones */
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border:2px solid var(--ciruela);border-radius:10px;background:var(--ciruela);color:var(--hueso);font-weight:600;font-size:18px;line-height:1.1;text-decoration:none;transition:transform .16s,background-color .16s,color .16s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.btn.claro{background:none;color:var(--ciruela)}
+.btn.claro:hover{background:var(--ciruela);color:var(--hueso)}
+.oscuro .btn{background:var(--c1);border-color:var(--c1);color:var(--ciruela)}
+.oscuro .btn.claro{background:none;border-color:rgb(251 243 241/.5);color:var(--hueso)}
+.oscuro .btn.claro:hover{background:var(--hueso);border-color:var(--hueso);color:var(--ciruela)}
+.oscuro :focus-visible{outline-color:var(--c1)}
+
+/* encabezado */
+.barra{position:sticky;top:0;z-index:5;background:var(--ciruela);color:var(--hueso)}
+.barra .wrap{height:var(--barra);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.marca{font:600 23px/1 "Barlow SC",Barlow,sans-serif;text-decoration:none}
+.barra nav{display:flex;align-items:center;gap:32px;font-weight:500}
+.barra nav a:not(.btn){display:none;text-decoration:none;padding:12px 0}
+.barra nav a:not(.btn):hover{text-decoration:underline}
+.barra .btn{min-height:44px;padding:0 18px;font-size:16px}
+@media(min-width:900px){.barra{position:relative}.barra nav a:not(.btn){display:block}}
+
+/* carpetas */
+.c1{--c:var(--c1);--l:0%;--w:30%}
+.c2{--c:var(--c2);--l:31.5%;--w:39%}
+.c3{--c:var(--c3);--l:72%;--w:28%}
+.c4{--c:var(--c4);--l:0%;--w:37%}
+.c5{--c:var(--c5);--l:38.5%;--w:38%}
+@media(min-width:900px){
+  .c1,.c2,.c3,.c4,.c5{--w:18.4%}
+  .c2{--l:20.4%}.c3{--l:40.8%}.c4{--l:61.2%}.c5{--l:81.6%}
+}
+.tab{position:absolute;bottom:0;left:var(--l);width:var(--w);height:var(--tab);display:grid;place-items:center;isolation:isolate;color:var(--ciruela);font:600 clamp(13px,3.9vw,16px)/1 "Barlow SC",Barlow,sans-serif;letter-spacing:0;white-space:nowrap}
+.tab::before{content:"";position:absolute;inset:0 0 -1px;z-index:-1;background:var(--c);border-radius:12px 12px 0 0;transform:perspective(90px) rotateX(13deg);transform-origin:50% 100%}
+@media(min-width:900px){.tab{font-size:clamp(17px,1.6vw,23px)}}
+
+/* portada */
+.hero{display:flow-root;position:relative;isolation:isolate;background:var(--ciruela);color:var(--hueso);overflow:clip}
+.hero h1{font-size:clamp(38px,min(5.5vw,9.6vh),76px);line-height:1.02}
+.hero .lead{margin-top:20px;max-width:33em;font-size:clamp(18px,1.45vw,21px);line-height:1.5;color:var(--rosa)}
+.hero .ctas{margin-top:28px}
+.hero .dato{margin-top:22px;max-width:40em;font-size:16px;color:var(--rosa);text-wrap:balance}
+.foto{display:block;width:min(300px,80%);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 12%;margin:36px auto calc(4*var(--esc));border:8px solid var(--papel);border-bottom:0;border-radius:6px 6px 0 0}
+.hero .txt{padding-top:20px}
+@media(max-width:560px){.ctas .btn{flex:1 1 100%;padding-inline:14px}}
+@media(min-width:900px){
+  .portada{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);column-gap:56px;min-height:calc(100svh - var(--barra))}
+  .hero .txt{align-self:center;padding:8px 0 calc(4*var(--esc) + var(--tab) + 14px)}
+  .foto{align-self:end;justify-self:end;width:auto;max-width:100%;height:min(620px,100svh - 228px);aspect-ratio:31/40;margin:0 0 calc(4*var(--esc))}
+}
+.pila a{position:absolute;inset:auto 0 0;height:calc(var(--n)*var(--esc));background:var(--c);text-decoration:none;filter:drop-shadow(0 -2px 5px rgb(29 15 27/.3))}
+.pila .wrap{display:block;height:0}
+.pila a:hover .tab{text-decoration:underline;text-underline-offset:.25em}
+.c2{--n:1}.c3{--n:2}.c4{--n:3}.c5{--n:4}
+.pila .c2{z-index:4}.pila .c3{z-index:3}.pila .c4{z-index:2}.pila .c5{z-index:1}
+
+/* servicios: cada etapa es una carpeta que tapa a la anterior */
+.servicios{display:flow-root;position:relative;z-index:1;background:var(--ciruela)}
+.carpeta{position:relative;margin-top:calc(-1*var(--tab));filter:drop-shadow(0 -2px 5px rgb(29 15 27/.28))}
+.carpeta .solapa{height:var(--tab)}
+.carpeta .cuerpo{background:var(--c)}
+.dos{padding-top:36px}
+.dos .grande{font-weight:500;font-size:clamp(28px,3.35vw,48px);line-height:1.1}
+.hoja{margin-top:28px;background:var(--papel);border-radius:6px 6px 0 0;padding:10px 22px 58px;box-shadow:0 10px 30px -10px rgb(59 35 56/.35)}
+.hoja li{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--linea);font-weight:500;font-size:18px;line-height:1.35}
+.hoja li:first-child{border-top:0}
+.hoja li::before{content:"";flex:none;width:19px;height:19px;margin-top:3px;background:var(--acento);-webkit-mask:var(--tilde) center/contain no-repeat;mask:var(--tilde) center/contain no-repeat;--tilde:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.6 4.7L17 5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(min-width:900px){
+  .servicios .ancla{scroll-margin-top:var(--tab)}
+  #captacion{scroll-margin-top:0}
+  .carpeta .cuerpo,.dos{min-height:clamp(530px,62vh,620px)}
+  .dos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:72px;padding-top:56px}
+  .hoja,.app{align-self:end;margin-top:0}
+  .hoja{padding:16px 36px calc(var(--tab) + 14px)}
+  .hoja li{font-size:20px}
+}
+.c5 .hoja{padding-bottom:18px}
+
+/* en pantallas con altura suficiente, cada carpeta queda arriba y la siguiente la tapa */
+@media(min-width:900px) and (min-height:620px){.carpeta{position:sticky;top:0}}
+
+/* ejemplo de app */
+.app{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr);background:var(--papel);border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 10px 30px -10px rgb(59 35 56/.35)}
+.app .titulo{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:14px 20px;background:var(--ciruela);color:var(--hueso);font-weight:500;font-size:15px}
+.app .titulo::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c1)}
+.app .campos{padding:20px;display:grid;gap:12px;align-content:start}
+.app .campo{border:1px solid var(--linea);border-radius:8px;padding:8px 12px 9px;background:#fff;font-weight:500;line-height:1.3}
+.app .campo b{display:block;font-weight:400;font-size:14px;color:#76606f}
+.app .salidas{display:flex;gap:6px;padding:5px;border-radius:10px;background:var(--c5)}
+.app .salidas i{flex:1;padding:9px 4px;border-radius:7px;text-align:center;font-style:normal;font-weight:600;font-size:15px}
+.app .salidas i:first-child{background:var(--ciruela);color:var(--hueso)}
+.app .flyer{padding:4px 20px 0;display:grid;justify-items:center;align-items:end}
+.app svg{display:block;width:100%;max-width:248px;height:auto;margin-bottom:56px}
+@media(min-width:560px){
+  .app{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .app .flyer{padding:20px 20px 0 0}
+}
+@media(min-width:900px){.app svg{margin-bottom:calc(var(--tab) + 14px)}}
+
+/* experiencia */
+.exp{background:var(--hueso);position:relative;z-index:1;padding-block:72px 76px}
+.exp h2,.faq h2{font-size:clamp(34px,3.6vw,52px)}
+.exp .cab p{margin-top:12px;font-size:19px;max-width:40em;text-wrap:balance}
+.exp ol{margin-top:36px}
+.exp li{padding:20px 0;border-top:1px solid var(--linea)}
+.exp li span{font:600 20px/1.2 "Barlow SC",Barlow,sans-serif;color:var(--acento)}
+.exp h3{font-size:23px;line-height:1.15;margin-top:4px}
+.exp li p{margin-top:5px;max-width:44em}
+.exp .hoy h3{font-size:clamp(28px,2.9vw,40px)}
+.exp .hoy p{font-size:19px}
+.exp .herr{padding-top:22px;border-top:1px solid var(--linea)}
+@media(min-width:900px){
+  .exp{padding-block:104px 108px}
+  .exp li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:32px;align-items:baseline}
+  .exp li span{font-size:24px}
+  .exp h3{margin-top:0}
+}
+
+/* preguntas */
+.faq{color:var(--hueso);padding-block:72px 128px}
+.faq .q{padding-block:22px;border-top:1px solid rgb(251 243 241/.2)}
+.faq h3{font-size:23px;line-height:1.2}
+.faq p{margin-top:8px;color:var(--rosa);max-width:36em}
+.faq .qs{margin-top:32px}
+@media(min-width:900px){
+  .faq{padding-block:104px 170px}
+  .faq .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:72px}
+  .faq h3{font-size:25px}
+}
+
+/* contacto */
+.contacto{position:relative;z-index:2;background:var(--c1);padding-block:44px 52px;filter:drop-shadow(0 -2px 5px rgb(29 15 27/.3))}
+.contacto .solapa{position:absolute;bottom:100%;left:0;right:0;margin:auto;height:var(--tab)}
+.contacto .grande{font-weight:500;font-size:clamp(26px,3.2vw,46px);max-width:18em}
+.tel{display:block;margin:18px 0 30px;font:600 min(19.6vw,280px)/.92 "Barlow SC",Barlow,sans-serif;letter-spacing:-.02em;white-space:nowrap;text-decoration:none}
+.tel:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.08em}
+.contacto .hor{margin-top:22px;font-weight:500}
+.contacto .btn{overflow-wrap:anywhere}
+@media(min-width:900px){.contacto{padding-block:72px 76px}}
+footer{color:var(--rosa);font-size:16px;padding-block:26px 34px}
+footer a+a{margin-left:20px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+
+/* entrada, una sola vez */
+@media(prefers-reduced-motion:no-preference){
+  .hero .txt>*{animation:entra .6s cubic-bezier(.2,.8,.2,1) both}
+  .hero .txt>:nth-child(2){animation-delay:.08s}.hero .txt>:nth-child(3){animation-delay:.16s}.hero .txt>:nth-child(4){animation-delay:.24s}
+  .foto{animation:asoma .9s cubic-bezier(.2,.8,.2,1) .15s both}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}}
+@keyframes asoma{from{transform:translateY(38%)}}
+
+/* lista de guías en la página principal */
+.guias{position:relative;z-index:1;background:var(--c5);padding-block:72px 76px}
+.guias h2{font-size:clamp(34px,3.6vw,52px)}
+.guias .grupos{margin-top:28px;display:grid;gap:36px}
+.guias h3{font-size:22px;padding-bottom:12px;border-bottom:2px solid var(--ciruela)}
+.guias li{border-bottom:1px solid rgb(59 35 56/.22)}
+.guias li a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;padding:12px 0;font-weight:500;font-size:19px;line-height:1.25;text-decoration:none}
+.flecha{flex:none;width:18px;height:18px;transition:transform .16s}
+a:hover>.flecha,a:hover .flecha{transform:translateX(4px)}
+.guias li a:hover{text-decoration:underline}
+@media(min-width:900px){.guias{padding-block:104px 108px}.guias .grupos{margin-top:40px;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}}
+
+/* tapa de una guía */
+.tapa{background:var(--ciruela);color:var(--hueso)}
+.tapa .wrap{padding-block:12px calc(var(--tab) + 36px)}
+.volver{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--rosa);font-weight:500;text-decoration:none}
+.volver:hover{text-decoration:underline}
+.volver svg{width:18px;height:18px}
+.tapa h1{margin-top:10px;max-width:19em;font-size:clamp(33px,min(4.7vw,9vh),58px);line-height:1.04}
+.tapa .lead{margin-top:18px;max-width:36em;font-size:clamp(18px,1.45vw,21px);line-height:1.5;color:var(--rosa)}
+.firma{display:flex;align-items:center;gap:14px;margin-top:26px;font-size:16px;line-height:1.35;color:var(--rosa)}
+.firma img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 8%}
+.firma b{color:var(--hueso);font-weight:600}
+@media(min-width:900px){.tapa .wrap{padding-block:20px calc(var(--tab) + 56px)}}
+
+/* cuerpo de una guía: la hoja dentro de la carpeta */
+.lectura{position:relative;background:var(--c);filter:drop-shadow(0 -2px 5px rgb(29 15 27/.28))}
+.lectura>.solapa{position:absolute;bottom:100%;left:0;right:0;margin:auto;height:var(--tab)}
+.lectura .marco{padding-top:24px}
+.indice{display:none}
+.hojas{background:var(--papel);border-radius:6px 6px 0 0;padding:28px 20px 44px;box-shadow:0 10px 30px -10px rgb(59 35 56/.35)}
+.hojas>*{max-width:43em}
+.corta{border-left:0;background:var(--c5);border-radius:10px;padding:18px 20px;font-size:19px;line-height:1.5;font-weight:500}
+.hojas h2{margin-top:44px;font-size:clamp(25px,2.3vw,32px);scroll-margin-top:calc(var(--barra) + 16px)}
+.hojas h3{margin-top:22px;font-size:21px;line-height:1.2}
+.hojas p{margin-top:12px}
+.hojas .corta{margin-top:0}
+.lista,.pasos{margin-top:14px}
+.lista li{display:flex;gap:12px;padding:9px 0;line-height:1.45}
+.lista li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;background:var(--acento);-webkit-mask:var(--tilde) center/contain no-repeat;mask:var(--tilde) center/contain no-repeat;--tilde:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.6 4.7L17 5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.pasos{counter-reset:p}
+.pasos li{counter-increment:p;display:flex;gap:14px;padding:9px 0;line-height:1.45}
+.pasos li::before{content:counter(p);flex:none;width:1.2em;font:600 20px/1.35 "Barlow SC",Barlow,sans-serif;color:var(--acento)}
+blockquote{margin:16px 0 0;padding:6px 20px 20px;background:var(--hueso);border:1px solid var(--linea);border-radius:10px}
+.hojas table{width:100%;max-width:none;margin-top:18px;border-collapse:collapse;font-size:17px;line-height:1.4}
+.hojas th,.hojas td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-bottom:1px solid var(--linea)}
+.hojas thead th{padding-block:8px;border-bottom:2px solid var(--ciruela);font:600 18px/1.2 "Barlow SC",Barlow,sans-serif}
+.hojas tbody th{font-weight:600}
+.delegar{margin-top:44px;padding:24px 22px 26px;border-radius:12px;background:var(--ciruela);color:var(--hueso)}
+.hojas .delegar{max-width:none}
+.hojas .delegar h2{margin:0}
+.delegar p{color:var(--rosa);font-size:18px}
+.delegar .ctas{margin-top:18px}
+.fuentes{margin-top:44px;padding-top:18px;border-top:1px solid var(--linea);font-size:15.5px;line-height:1.5}
+.hojas .fuentes h2{margin:0;font-size:20px}
+.fuentes li{margin-top:8px}
+.mas{background:var(--hueso);padding-block:56px 60px;position:relative;z-index:1}
+.mas h2{font-size:clamp(28px,2.8vw,40px)}
+.mas ul{margin-top:18px}
+.mas li a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:68px;padding:12px 0;border-top:1px solid var(--linea);font:600 clamp(20px,1.8vw,25px)/1.2 "Barlow SC",Barlow,sans-serif;text-decoration:none}
+.mas li a:hover{text-decoration:underline}
+.contacto.corto .tel{font-size:min(17vw,112px)}
+@media(max-width:699px){
+  .hojas thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .hojas table,.hojas tbody,.hojas tr,.hojas th,.hojas td{display:block}
+  .hojas tr{padding:16px 0;border-bottom:1px solid var(--linea)}
+  .hojas th,.hojas td{border:0;padding:0}
+  .hojas td{margin-top:6px}
+  .hojas tbody th{font-size:18px}
+  .hojas td::before{content:attr(data-l) ": ";font-weight:600;color:#76606f}
+}
+@media(min-width:900px){
+  .lectura .marco{padding-top:56px}
+  .hojas{padding:48px 56px 64px}
+  .corta{padding:24px 28px;font-size:20px}
+  .delegar{padding:32px 36px 36px}
+}
+@media(min-width:1100px){
+  .lectura .marco{display:grid;grid-template-columns:270px minmax(0,1fr);column-gap:56px}
+  .indice{display:block;align-self:start;position:sticky;top:28px;padding-bottom:40px}
+  .indice p{font:600 20px/1.2 "Barlow SC",Barlow,sans-serif}
+  .indice li{border-top:1px solid rgb(59 35 56/.2)}
+  .indice ul{margin-top:12px}
+  .indice a{display:block;padding:10px 0;font-weight:500;line-height:1.3;text-decoration:none}
+  .indice a:hover{text-decoration:underline}
+}
+
+/* todas las guías */
+.dos .hoja.links{padding-block:6px calc(var(--tab) + 14px)}
+.hoja.links li{padding:0}
+.hoja.links li::before{content:none}
+.hoja.links a{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:4px 18px;align-items:center;padding:22px 0;text-decoration:none}
+.hoja.links b{font:600 clamp(21px,1.9vw,27px)/1.15 "Barlow SC",Barlow,sans-serif}
+.hoja.links span{grid-column:1;font-weight:400;font-size:17px;color:#5f4659}
+.hoja.links a:hover b{text-decoration:underline}
+.hoja.links .flecha{grid-row:1/3;grid-column:2}
+@media(max-width:899px){.dos .hoja.links{padding-bottom:58px}.c3 .hoja.links{padding-bottom:12px}}
+.quietas .carpeta{position:relative}
+@media(min-width:900px){.quietas .carpeta .cuerpo,.quietas .dos{min-height:0}.quietas .c3 .hoja.links{padding-bottom:18px}}
