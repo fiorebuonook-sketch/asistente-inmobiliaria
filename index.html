@@ -258,7 +258,7 @@
      {
       "@type": "OfferCatalog",
       "name": "Apps a medida",
-      "description": "Te armo con IA una app sencilla, con tu marca. Cargás los datos de una propiedad y te devuelve el flyer, la ficha o el ACM."
+      "description": "Te armo con IA una app a tu medida y con tu marca: tus flyers, tu facturación y lo que necesites."
      },
      {
       "@type": "OfferCatalog",
@@ -360,7 +360,7 @@
      "name": "¿Qué es una app a medida?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Una herramienta propia que usás desde el celular o la compu, hecha para algo que repetís todos los días, como armar flyers, fichas o ACM."
+      "text": "Una app hecha para vos y tu forma de trabajar. Por ejemplo, con tus flyers y tu facturación, para usarla desde el celular o la compu."
      }
     },
     {
@@ -479,7 +479,8 @@ a:hover{text-decoration-thickness:.14em}
 .hoja li:first-child{border-top:0}
 .hoja li::before{content:"";flex:none;width:19px;height:19px;margin-top:3px;background:var(--acento);-webkit-mask:var(--tilde) center/contain no-repeat;mask:var(--tilde) center/contain no-repeat;--tilde:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.6 4.7L17 5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 @media(min-width:900px){
-  .servicios .ancla{scroll-margin-top:0}
+  .servicios .ancla{scroll-margin-top:var(--tab)}
+  #captacion{scroll-margin-top:0}
   .carpeta{position:sticky;top:0}
   .carpeta .cuerpo,.dos{min-height:clamp(530px,62vh,620px)}
   .dos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:72px;padding-top:56px}
@@ -650,14 +651,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
   <section class="carpeta c4">
     <div class="wrap solapa"><h2 class="tab">Apps a medida</h2></div>
     <div class="cuerpo"><div class="wrap dos">
-      <p class="grande">Te armo con IA una app sencilla, con tu marca. Cargás los datos de una propiedad y te devuelve el flyer, la ficha o el ACM.</p>
+      <p class="grande">Te armo con IA una app a tu medida y con tu marca: tus flyers, tu facturación y lo que necesites.</p>
       <div class="app" aria-hidden="true">
-        <p class="titulo">Propiedad de ejemplo</p>
+        <p class="titulo">Ejemplo de app</p>
         <div class="campos">
+          <p class="salidas"><i>Flyers</i><i>Facturación</i></p>
           <p class="campo"><b>Operación</b>Venta</p>
           <p class="campo"><b>Tipo</b>Casa, 3 ambientes</p>
           <p class="campo"><b>Destacado</b>Patio con parrilla</p>
-          <p class="salidas"><i>Flyer</i><i>Ficha</i><i>ACM</i></p>
         </div>
         <div class="flyer">
           <svg viewBox="0 0 290 340">
@@ -729,7 +730,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
       <div class="q"><h3>¿En qué horario?</h3><p>De lunes a viernes, de 10 a 17:30.</p></div>
       <div class="q"><h3>¿Trabajás con cualquier inmobiliaria?</h3><p>Sí, con agentes, asesores y martilleros de cualquier marca, con independientes y con inmobiliarias.</p></div>
       <div class="q"><h3>¿Sos agente inmobiliaria?</h3><p>No. Trabajo para el agente: tus clientes y tus propiedades siguen siendo tuyos.</p></div>
-      <div class="q"><h3>¿Qué es una app a medida?</h3><p>Una herramienta propia que usás desde el celular o la compu, hecha para algo que repetís todos los días, como armar flyers, fichas o ACM.</p></div>
+      <div class="q"><h3>¿Qué es una app a medida?</h3><p>Una app hecha para vos y tu forma de trabajar. Por ejemplo, con tus flyers y tu facturación, para usarla desde el celular o la compu.</p></div>
       <div class="q"><h3>¿Cuánto cuesta una asistente inmobiliaria?</h3><p>Depende de las tareas que quieras delegar. Escribime, contame cómo trabajás y te paso un presupuesto.</p></div>
     </div>
   </div>
